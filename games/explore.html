@@ -20,19 +20,20 @@
     <section class="game-shell" id="game-shell">
       <div class="missing" id="missing">
         <div class="missing-inner">
-          <h2>Client files not installed</h2>
-          <p>This page is ready, but a playable browser client has not been added. Add a complete client distribution that you are authorized to host, including its supporting files.</p>
+          <h2>Local client files not installed</h2>
+          <p>This page is ready for a browser client, but this repository does not currently contain one. Add a complete client distribution only if you are authorized to host it.</p>
           <div class="path">clients/release-1-12-2/index.html</div>
-          <p class="smallprint">Keep required JavaScript, WASM, worker, resource and asset files in the structure expected by the client. The launcher does not convert client formats.</p>
+          <p class="smallprint">Keep its JavaScript, WASM, worker, resource and asset files in the folder structure expected by the client. The launcher does not convert one format into another.</p>
         </div>
       </div>
       <iframe class="game-screen" id="game-frame" title="Game area" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
     </section>
     <div class="tools">
-      <button class="btn" id="reload" type="button">↻ Reload game</button>
+      <button class="btn" id="reload" type="button">↻ Reload local game</button>
       <a class="btn" href="../index.html">Back to launcher</a>
     </div>
-    <p class="smallprint">When a client is installed, click inside the game area before using the keyboard. Keyboard and pointer events are handled by the embedded client.</p>
+    <div class="notice"><strong>Want to play this version now?</strong><p>The official download page lists JavaScript and WASM-GC offline builds for this version. The project notes that this port is still under development.</p><p><a class="btn" href="https://dev.eaglercraft.com/play" target="_blank" rel="noopener noreferrer">Open official browser version picker ↗</a></p><p class="smallprint">The project site opens separately. Its version picker lets you choose the matching release.</p></div>
+    <p class="smallprint">When a local client is installed, click inside the game area before using the keyboard. Some browser games require a top-level tab for pointer lock and fullscreen, so embedded Google Sites behavior can vary.</p>
   </main>
   <script>
     const clientPath = "../clients/release-1-12-2/index.html";
