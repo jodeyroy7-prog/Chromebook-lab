@@ -23,6 +23,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Expand uploaded 1.8.8 client bundles
+        run: |
+          for bundle in upload-bundle-*.zip; do
+            [ -f "$bundle" ] || continue
+            unzip -o "$bundle" -d .
+          done
+          rm -f upload-bundle-*.zip
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
