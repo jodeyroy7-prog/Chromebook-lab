@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#10131d">
   <title>Section | 1.12.2</title>
   <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .play-frame { width:100%; height:min(78vh,850px); min-height:520px; border:0; display:block; background:#080b12; border-radius:14px; }
+    .play-note { margin:14px 0; color:#aeb8ce; line-height:1.5; }
+    .play-actions { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    @media(max-width:600px){ .play-frame{min-height:65vh;height:70vh;} }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -17,51 +23,28 @@
       <div><p class="eyebrow">SECTION</p><h1>1.12.2</h1></div>
       <button class="btn" id="fullscreen" type="button">⛶ Fullscreen</button>
     </div>
+    <p class="play-note">Official hosted build. If it does not load inside this page, use Open separately.</p>
     <section class="game-shell" id="game-shell">
-      <div class="missing" id="missing">
-        <div class="missing-inner">
-          <h2>Content is not available</h2>
-          <p>This section is prepared, but its content package has not been added yet.</p>
-          <div class="path">content/release-1-12-2/index.html</div>
-          <p class="smallprint">Supporting files must remain in the directory structure required by their package.</p>
-        </div>
-      </div>
-      <iframe class="game-screen" id="content-frame" title="Content area" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+      <iframe class="play-frame" id="play-frame" src="https://dev.eaglercraft.com/play?version=1.12.2-wasm" title="External content" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </section>
-    <div class="tools">
+    <div class="play-actions">
+      <a class="btn" href="https://dev.eaglercraft.com/play?version=1.12.2-wasm" target="_blank" rel="noopener noreferrer">Open separately ↗</a>
       <button class="btn" id="reload" type="button">↻ Reload</button>
       <a class="btn" href="../index.html">Home</a>
     </div>
-    <p class="smallprint">Some content may require a top-level tab for fullscreen or pointer controls. Embedded behavior can vary by browser.</p>
+    <p class="smallprint">The embedded page is hosted by its original provider. Some browsers prevent embedded play, fullscreen, or keyboard capture; Open separately is the fallback.</p>
   </main>
   <script>
-    const contentPath = "../content/release-1-12-2/index.html";
-    const frame = document.getElementById("content-frame");
-    const missing = document.getElementById("missing");
-    async function loadContent() {
-      try {
-        const response = await fetch(contentPath, { method: "HEAD", cache: "no-store" });
-        if (!response.ok) throw new Error("Not found");
-        frame.src = contentPath;
-        frame.hidden = false;
-        missing.hidden = true;
-      } catch {
-        frame.hidden = true;
-        missing.hidden = false;
-      }
-    }
+    const frame = document.getElementById("play-frame");
     document.getElementById("reload").addEventListener("click", () => {
-      if (!frame.hidden) frame.src = contentPath;
-      else loadContent();
+      frame.src = frame.src;
     });
     document.getElementById("fullscreen").addEventListener("click", async () => {
-      const target = frame.hidden ? document.getElementById("game-shell") : frame;
       try {
-        if (!document.fullscreenElement) await target.requestFullscreen();
+        if (!document.fullscreenElement) await frame.requestFullscreen();
         else await document.exitFullscreen();
       } catch {}
     });
-    loadContent();
   </script>
 </body>
 </html>
