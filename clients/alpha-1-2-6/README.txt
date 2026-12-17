@@ -1,0 +1,1 @@
+Place the complete browser client distribution you are authorized to host in this folder. Keep its original supporting file structure, required attribution, and license notices. Rename its browser entry document to index.html only if the client documentation permits it. No client files are bundled here.
