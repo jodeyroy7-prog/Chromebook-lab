@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>Arcade | 1.12.2</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">▦</span> Chromebook Arcade</a>
+    <a class="back" href="../index.html">← All versions</a>
+  </header>
+  <main class="game-wrap">
+    <div class="game-head">
+      <div><p class="eyebrow">BROWSER GAME</p><h1>1.12.2</h1></div>
+      <button class="btn" id="fullscreen" type="button">⛶ Fullscreen</button>
+    </div>
+    <section class="game-shell" id="game-shell">
+      <div class="missing" id="missing">
+        <div class="missing-inner">
+          <h2>Client files not installed</h2>
+          <p>This page is ready, but a playable browser client has not been added. Add a complete client distribution that you are authorized to host, including its supporting files.</p>
+          <div class="path">clients/release-1-12-2/index.html</div>
+          <p class="smallprint">Keep required JavaScript, WASM, worker, resource and asset files in the structure expected by the client. The launcher does not convert client formats.</p>
+        </div>
+      </div>
+      <iframe class="game-screen" id="game-frame" title="Game area" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+    </section>
+    <div class="tools">
+      <button class="btn" id="reload" type="button">↻ Reload game</button>
+      <a class="btn" href="../index.html">Back to launcher</a>
+    </div>
+    <p class="smallprint">When a client is installed, click inside the game area before using the keyboard. Keyboard and pointer events are handled by the embedded client.</p>
+  </main>
+  <script>
+    const clientPath = "../clients/release-1-12-2/index.html";
+    const frame = document.getElementById("game-frame");
+    const missing = document.getElementById("missing");
+    async function loadClient() {
+      try {
+        const response = await fetch(clientPath, { method: "HEAD", cache: "no-store" });
+        if (!response.ok) throw new Error("Client not found");
+        frame.src = clientPath;
+        frame.hidden = false;
+        missing.hidden = true;
+      } catch {
+        frame.hidden = true;
+        missing.hidden = false;
+      }
+    }
+    document.getElementById("reload").addEventListener("click", () => {
+      if (!frame.hidden) frame.src = clientPath;
+      else loadClient();
+    });
+    document.getElementById("fullscreen").addEventListener("click", async () => {
+      const target = frame.hidden ? document.getElementById("game-shell") : frame;
+      try {
+        if (!document.fullscreenElement) await target.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch {}
+    });
+    loadClient();
+  </script>
+</body>
+</html>
